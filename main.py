@@ -7,6 +7,10 @@ def main():
     # Initialize pygame modules
     pygame.init()
 
+    # Create an FPS limiter to ensure stable performance
+    clock = pygame.time.Clock()
+    dt = 0 # as in delta time
+    
     # Create GUI window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -20,6 +24,8 @@ def main():
         screen.fill("black")
 
         pygame.display.flip()
+        clock.tick(60)
+        dt = clock.tick(60) / 1000 # divide by 1000 to have result read as seconds instead of milliseconds...
 
 
     print(f"Starting Asteroids with pygame version {pygame.version.ver}")
