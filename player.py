@@ -1,5 +1,5 @@
 from circleshape import *
-from constants import PLAYER_RADIUS
+from constants import PLAYER_RADIUS, LINE_WIDTH
 
 class Player(CircleShape):
 
@@ -17,4 +17,4 @@ class Player(CircleShape):
         return [a, b, c]
     
     def draw(self, screen):
-        pass
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)

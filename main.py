@@ -1,4 +1,5 @@
 import pygame
+from player import *
 from constants import SCREEN_HEIGHT
 from constants import SCREEN_WIDTH
 from logger import log_state
@@ -14,16 +15,21 @@ def main():
     # Create GUI window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     while True:
+
+        
         log_state()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
-        screen.fill("black")
-
-        pygame.display.flip()
+        screen.fill("black") # draw bg
+        player.draw(screen) # draw player
+        pygame.display.flip() # refresh
+        
         clock.tick(60)
         dt = clock.tick(60) / 1000 # divide by 1000 to have result read as seconds instead of milliseconds...
 
