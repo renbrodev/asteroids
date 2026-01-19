@@ -26,9 +26,12 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        
         screen.fill("black") # draw bg
+        player.update(dt)
         player.draw(screen) # draw player
         pygame.display.flip() # refresh
+        
         
         clock.tick(60)
         dt = clock.tick(60) / 1000 # divide by 1000 to have result read as seconds instead of milliseconds...
