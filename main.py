@@ -15,6 +15,11 @@ def main():
     # Create GUI window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
@@ -28,8 +33,11 @@ def main():
 
         
         screen.fill("black") # draw bg
-        player.update(dt)
-        player.draw(screen) # draw player
+        
+        updatable.update(dt)
+        for actor in drawable:
+          actor.draw(screen)
+          
         pygame.display.flip() # refresh
         
         
