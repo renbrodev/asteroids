@@ -1,10 +1,11 @@
 import pygame
+import sys
 from player import *
 from asteroid import *
 from asteroidfield import *
 from constants import SCREEN_HEIGHT
 from constants import SCREEN_WIDTH
-from logger import log_state
+from logger import log_state, log_event
 
 def main():
     # Initialize pygame modules
@@ -49,6 +50,15 @@ def main():
         # clock.tick(60)
         dt = clock.tick(60) / 1000 # divide by 1000 to have result read as seconds instead of milliseconds...
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
+
+
+
 
 
     print(f"Starting Asteroids with pygame version {pygame.version.ver}")
